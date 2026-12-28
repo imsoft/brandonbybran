@@ -1,0 +1,45 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "@/layouts/Base.astro";
+import Dibujo from "@/components/Dibujo.astro";
+import Prompt from "@/components/Prompt.astro";
+import Lista from "@/components/Lista.astro";
+import Calculadora from "@/components/Calculadora.astro";
+import Tarjeta from "@/components/Tarjeta.astro";
+import { temas, whatsapp } from "@/lib/sitio";
+
+export async function getStaticPaths() {
+  const recursos = (await getCollection("recursos")).sort((a, b) => +b.data.fecha - +a.data.fecha);
+  return recursos.map((recurso, i) => ({
+    params: { id: recurso.id },
+    props: { recurso, otros: [1, 2].map((n) => recursos[(i + n) % recursos.length]) },
+  }));
+}
+const { recurso, otros } = Astro.props;
+const { titulo, resumen, tema, video } = recurso.data;
+const { Content } = await render(recurso);
+---
+
+<Base titulo={`${titulo} | brandonbybran`} descripcion={resumen} tipo="article">
+  <article>
+    <header class:list={["titular", temas[tema].clase]}>
+      <div>
+        <h1>{titulo}</h1>
+        <p>{resumen}</p>
+        {video && <a class="boton claro" href={video}>Ver el video</a>}
+      </div>
+      <Dibujo tema={tema} />
+    </header>
+    <div class="prosa">
+      <Content components={{ Prompt, Lista, Calculadora }} />
+      <aside>
+        <p>¿Quieres verlo aplicado a tu negocio?</p>
+        <a class="boton" href={whatsapp(`Hola Brandon, vi "${titulo}" en tu página y tengo una duda: `)}>Pregúntame por WhatsApp</a>
+      </aside>
+    </div>
+  </article>
+  <section class="banda">
+    <h2>También te puede servir</h2>
+    <div class="tarjetas dos">{otros.map((r) => <Tarjeta recurso={r} />)}</div>
+  </section>
+</Base>

@@ -1,0 +1,8 @@
+---
+import Juego from "@/layouts/Juego.astro";
+import { LaserGame } from "@/components/games/laser-game";
+---
+
+<Juego titulo="Laser Terror" descripcion="Minijuego de terror: apunta el láser, sobrevive y escapa. Idea de @rukieleven.">
+  <LaserGame client:load />
+</Juego>

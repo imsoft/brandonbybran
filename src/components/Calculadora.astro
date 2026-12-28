@@ -1,0 +1,35 @@
+<calculadora-costo class="calculadora">
+  <form>
+    <label>Citas que se te caen al mes <input name="veces" type="number" inputmode="numeric" min="0" value="5" /></label>
+    <label>Lo que vale cada una, en pesos <input name="valor" type="number" inputmode="decimal" min="0" value="800" /></label>
+    <label>Lo que te cotizaron, en pesos (opcional) <input name="precio" type="number" inputmode="decimal" min="0" /></label>
+  </form>
+  <output>
+    <span>No tenerlo te cuesta</span>
+    <strong data-mes>$4,000 al mes</strong>
+    <strong data-anio>$48,000 al año</strong>
+    <span data-meses></span>
+  </output>
+</calculadora-costo>
+
+<script>
+  import { costoDeNoTenerlo } from "@/lib/costo.mjs";
+  const pesos = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 });
+  class CalculadoraCosto extends HTMLElement {
+    connectedCallback() {
+      const form = this.querySelector("form")!;
+      const poner = (s: string, t: string) => (this.querySelector(`[data-${s}]`)!.textContent = t);
+      const calcular = () => {
+        const n = (k: string) => (form.elements.namedItem(k) as HTMLInputElement).valueAsNumber;
+        const r = costoDeNoTenerlo(n("veces"), n("valor"), n("precio"));
+        poner("mes", `${pesos.format(r.mes)} al mes`);
+        poner("anio", `${pesos.format(r.anio)} al año`);
+        poner("meses", r.meses ? `Si lo resolviera todo, se paga en ${r.meses} ${r.meses === 1 ? "mes" : "meses"}.` : "");
+      };
+      form.addEventListener("submit", (e) => e.preventDefault());
+      form.addEventListener("input", calcular);
+      calcular();
+    }
+  }
+  customElements.define("calculadora-costo", CalculadoraCosto);
+</script>

@@ -1,0 +1,82 @@
+---
+import "@fontsource-variable/montserrat";
+import "@/styles/sitio.css";
+import Analytics from "@vercel/analytics/astro";
+import SpeedInsights from "@vercel/speed-insights/astro";
+import { redes, whatsapp, mensajeProyecto } from "@/lib/sitio";
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  tipo?: "website" | "article";
+  noindex?: boolean;
+}
+const { titulo, descripcion, tipo = "website", noindex = false } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+const imagen = new URL("/og.png", Astro.site);
+const persona = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Brandon Uriel García Ramos",
+  alternateName: "brandonbybran",
+  url: "https://brandonbybran.com",
+  jobTitle: "Desarrollador de software y fundador de imSoft",
+  worksFor: { "@type": "Organization", name: "imSoft", url: "https://imsoft.io" },
+  sameAs: redes.map((r) => r.href),
+};
+const ruta = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={url} />}
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#ffd400" />
+    <meta property="og:type" content={tipo} />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:site_name" content="brandonbybran" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={imagen} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(persona)} />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Ir al contenido</a>
+    <header class="cabeza">
+      <a class="marca" href="/">@brandonbybran</a>
+      <nav aria-label="Principal">
+        <a href="/recursos" aria-current={ruta.startsWith("/recursos") ? "page" : undefined}>Recursos</a>
+        <a href="/trabaja-conmigo" aria-current={ruta.startsWith("/trabaja") ? "page" : undefined}>Trabaja conmigo</a>
+      </nav>
+    </header>
+    <main id="contenido"><slot /></main>
+    <footer class="pie">
+      <div>
+        <p class="grande">¿Tu negocio trae un problema que la tecnología podría resolver?</p>
+        <a class="boton claro" href={whatsapp(mensajeProyecto)}>Cuéntame tu proyecto</a>
+      </div>
+      <nav aria-label="Redes sociales">
+        <h2>Videos</h2>
+        {redes.map((r) => <a href={r.href} rel="me noopener">{r.nombre}</a>)}
+      </nav>
+      <nav aria-label="Proyectos">
+        <h2>Lo que hago</h2>
+        <a href="https://imsoft.io">imSoft, software a la medida</a>
+        <a href="https://cursumi.com">Cursumi, cursos en línea</a>
+        <a href="https://explorainmuebles.com">Explora Inmuebles, casas con datos de riesgo</a>
+        <a href="/juegos">Unos jueguitos</a>
+      </nav>
+      <p class="firma">Brandon García, Guadalajara, México</p>
+    </footer>
+    <Analytics />
+    <SpeedInsights />
+  </body>
+</html>

@@ -1,0 +1,60 @@
+---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import Base from "@/layouts/Base.astro";
+import Tarjeta from "@/components/Tarjeta.astro";
+import foto from "@/assets/brandon.jpg";
+import { redes, whatsapp, mensajeProyecto } from "@/lib/sitio";
+
+const orden = ["cuanto-te-cuesta-no-tenerlo", "cuatro-cosas-a-tu-nombre", "prompt-gastos-del-mes", "que-pedir-antes-de-dar-anticipo", "por-que-sube-el-precio-de-tu-uber"];
+const todos = await getCollection("recursos");
+const recursos = orden.flatMap((id) => todos.filter((r) => r.id === id));
+---
+
+<Base
+  titulo="Brandon García | Tecnología para dueños de negocio"
+  descripcion="Te explico la tecnología que tu negocio sí necesita. Prompts, listas y calculadoras de mis videos, y software a la medida con imSoft."
+>
+  <section class="portada amarillo">
+    <div>
+      <h1>Te explico la tecnología que tu negocio sí necesita</h1>
+      <p>
+        Soy Brandon. Hago software para negocios y aquí te dejo los prompts, las listas y las cuentas
+        de mis videos, para que decidas sin que nadie te enrede.
+      </p>
+      <div class="acciones">
+        <a class="boton" href={whatsapp(mensajeProyecto)}>Cuéntame tu proyecto</a>
+        <a class="boton linea" href="#videos">Ver videos</a>
+      </div>
+    </div>
+    <figure>
+      <Image src={foto} alt="Brandon hablando a la cámara desde una mesa de juntas" width={540} loading="eager" fetchpriority="high" />
+      <span class="calca uno">¿Cuánto cuesta?</span>
+      <span class="calca dos">¿Cuánto me cuesta no tenerlo?</span>
+    </figure>
+  </section>
+
+  <section class="banda">
+    <h2>De mis videos, listo para que lo uses</h2>
+    <div class="tarjetas">{recursos.map((r) => <Tarjeta recurso={r} />)}</div>
+  </section>
+
+  <section class="oferta azul">
+    <div>
+      <h2>¿Necesitas que alguien lo construya?</h2>
+      <p>Para eso está imSoft, mi estudio. Hacemos páginas, tiendas en línea y sistemas a la medida para negocios.</p>
+      <a class="boton claro" href="/trabaja-conmigo">Así trabajamos</a>
+    </div>
+    <ul>
+      <li>Precio fijo desde la propuesta</li>
+      <li>El código queda a tu nombre</li>
+      <li>Ves los avances mientras se hace</li>
+      <li>Un mes de soporte después de entregar</li>
+    </ul>
+  </section>
+
+  <section class="banda videos" id="videos">
+    <h2>Un video diario, en la red que más uses</h2>
+    <div>{redes.map((r) => <a href={r.href} rel="me noopener">{r.nombre}<span aria-hidden="true">↗</span></a>)}</div>
+  </section>
+</Base>

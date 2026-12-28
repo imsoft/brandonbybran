@@ -1,0 +1,32 @@
+---
+interface Props { id: string; items: [string, string][] }
+const { id, items } = Astro.props;
+---
+
+<lista-revision class="lista" data-id={id}>
+  {items.map(([nombre, detalle], i) => (
+    <label for={`${id}-${i}`}>
+      <input type="checkbox" id={`${id}-${i}`} />
+      <span><strong>{nombre}</strong>{detalle}</span>
+    </label>
+  ))}
+</lista-revision>
+
+<script>
+  class ListaRevision extends HTMLElement {
+    connectedCallback() {
+      const clave = `lista:${this.dataset.id}`;
+      const cajas = [...this.querySelectorAll("input")];
+      try {
+        const guardado: string[] = JSON.parse(localStorage.getItem(clave) ?? "[]");
+        cajas.forEach((c) => (c.checked = guardado.includes(c.id)));
+      } catch {}
+      this.addEventListener("change", () => {
+        try {
+          localStorage.setItem(clave, JSON.stringify(cajas.filter((c) => c.checked).map((c) => c.id)));
+        } catch {}
+      });
+    }
+  }
+  customElements.define("lista-revision", ListaRevision);
+</script>

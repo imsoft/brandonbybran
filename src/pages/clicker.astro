@@ -1,0 +1,8 @@
+---
+import Juego from "@/layouts/Juego.astro";
+import { ClickerGame } from "@/components/games/clicker-game";
+---
+
+<Juego titulo="Clicker" descripcion="Mini clicker con mejoras automáticas y tienda. Ideas: juego @DarkatterDash, tienda @JDFURYEX.">
+  <ClickerGame client:load />
+</Juego>

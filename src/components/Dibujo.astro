@@ -1,0 +1,57 @@
+---
+import type { Tema } from "@/lib/sitio";
+interface Props { tema: Tema }
+const { tema } = Astro.props;
+---
+
+<svg class="dibujo" viewBox="0 0 320 200" aria-hidden="true">
+  {tema === "software" && (
+    <g>
+      <rect x="22" y="26" width="276" height="150" rx="14" fill="#fff" />
+      <path d="M22 40a14 14 0 0 1 14-14h248a14 14 0 0 1 14 14v18H22z" fill="#0b0b0c" />
+      <circle cx="42" cy="42" r="5" fill="#ff5a52" /><circle cx="60" cy="42" r="5" fill="#ffd400" /><circle cx="78" cy="42" r="5" fill="#35c759" />
+      <text x="42" y="96">tunegocio.com</text>
+      <text x="42" y="132" class="chico">Está a nombre de:</text>
+      <g transform="rotate(-6 240 136)"><rect x="196" y="112" width="88" height="42" rx="8" fill="#ffd400" stroke="#0b0b0c" stroke-width="4" /><text x="240" y="141" text-anchor="middle">Tú</text></g>
+    </g>
+  )}
+  {tema === "ia" && (
+    <g>
+      <path d="M58 14h204v172l-17-12-17 12-17-12-17 12-17-12-17 12-17-12-17 12-17-12-17 12-17-12-17 12z" fill="#fff" />
+      {[["Renta", 48], ["Suscripción", 76], ["Luz", 104], ["Suscripción", 132]].map(([t, y]) => (
+        <g>
+          {t === "Suscripción" && <rect x="66" y={Number(y) - 19} width="188" height="26" rx="5" fill="#ffd400" />}
+          <text x="76" y={y} class="chico">{t}</text>
+          <rect x="206" y={Number(y) - 11} width="38" height="10" rx="3" fill="#0b0b0c" />
+        </g>
+      ))}
+    </g>
+  )}
+  {tema === "dinero" && (
+    <g>
+      {[42, 58, 50, 76, 148, 104].map((h, i) => (
+        <rect x={26 + i * 46} y={170 - h} width="36" height={h} rx="6" fill={i === 4 ? "#ffd400" : "#fff"} />
+      ))}
+      <path d="M14 172h292" stroke="#0b0b0c" stroke-width="5" stroke-linecap="round" />
+      <text x="228" y="192" text-anchor="middle" class="chico" fill="#fff">6 pm</text>
+    </g>
+  )}
+  {tema === "emprender" && (
+    <g fill="none" stroke="#0b0b0c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 190h300" />
+      <circle cx="82" cy="62" r="19" /><path d="M82 81v54M82 135l-20 55M82 135l20 55M82 94 52 60M82 94l30-34" />
+      <circle cx="236" cy="62" r="19" /><path d="M236 81v54M236 135l-20 55M236 135l20 55M236 96l-26 26 26 6M236 96l26 10-16-26" />
+      <g stroke="none"><rect x="104" y="6" width="80" height="36" rx="10" fill="#fff" /><text x="144" y="31" text-anchor="middle">¡Caro!</text>
+      <rect x="262" y="14" width="42" height="36" rx="10" fill="#0b0b0c" /><text x="283" y="40" text-anchor="middle" fill="#fff">¿?</text></g>
+    </g>
+  )}
+  {tema === "contratar" && (
+    <g>
+      <g transform="rotate(-4 160 100)">
+        <rect x="26" y="52" width="134" height="92" rx="14" fill="#fff" /><rect x="160" y="52" width="134" height="92" rx="14" fill="#0b0b0c" />
+        <text x="93" y="100" text-anchor="middle" class="enorme">50%</text><text x="227" y="100" text-anchor="middle" class="enorme" fill="#fff">50%</text>
+        <text x="93" y="126" text-anchor="middle" class="chico">al empezar</text><text x="227" y="126" text-anchor="middle" class="chico" fill="#fff">al recibir</text>
+      </g>
+    </g>
+  )}
+</svg>

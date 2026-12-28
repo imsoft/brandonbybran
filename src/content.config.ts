@@ -1,0 +1,18 @@
+import { defineCollection } from "astro:content";
+import { glob } from "astro/loaders";
+import { z } from "astro/zod";
+
+const recursos = defineCollection({
+  loader: glob({ pattern: "**/*.mdx", base: "./src/content/recursos" }),
+  schema: z.object({
+    titulo: z.string(),
+    corto: z.string(),
+    resumen: z.string(),
+    tema: z.enum(["ia", "software", "dinero", "emprender", "contratar"]),
+    tipo: z.string(),
+    fecha: z.coerce.date(),
+    video: z.url().optional(),
+  }),
+});
+
+export const collections = { recursos };

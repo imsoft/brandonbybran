@@ -1,0 +1,8 @@
+---
+import Juego from "@/layouts/Juego.astro";
+import PingPongGame from "@/components/games/pingpong-game";
+---
+
+<Juego titulo="Ping Pong" descripcion="Ping pong local para dos jugadores en el navegador, con teclado o botones táctiles.">
+  <PingPongGame client:load />
+</Juego>

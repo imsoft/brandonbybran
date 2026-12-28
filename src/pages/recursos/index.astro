@@ -1,0 +1,14 @@
+---
+import { getCollection } from "astro:content";
+import Base from "@/layouts/Base.astro";
+import Tarjeta from "@/components/Tarjeta.astro";
+const recursos = (await getCollection("recursos")).sort((a, b) => +b.data.fecha - +a.data.fecha);
+---
+
+<Base titulo="Recursos para dueños de negocio | brandonbybran" descripcion="Prompts, listas y calculadoras de los videos de @brandonbybran. Gratis y sin registro.">
+  <section class="banda">
+    <h1>Recursos</h1>
+    <p class="entrada">Todo lo que menciono en los videos, listo para copiar. Gratis y sin dejar tu correo.</p>
+    <div class="tarjetas">{recursos.map((r) => <Tarjeta recurso={r} />)}</div>
+  </section>
+</Base>
