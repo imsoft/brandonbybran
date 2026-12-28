@@ -5,14 +5,12 @@ export const redes = [
 ];
 
 export const temas = {
-  ia: { nombre: "Inteligencia artificial", clase: "morado" },
-  software: { nombre: "Software para tu negocio", clase: "azul" },
-  dinero: { nombre: "Dinero y datos", clase: "verde" },
-  emprender: { nombre: "Emprender", clase: "amarillo" },
-  contratar: { nombre: "Contratar a un programador", clase: "rojo" },
+  ia: "Inteligencia artificial",
+  software: "Software para tu negocio",
+  dinero: "Dinero y datos",
+  emprender: "Emprender",
+  contratar: "Contratar a un programador",
 } as const;
-
-export type Tema = keyof typeof temas;
 
 const WHATSAPP = "523325365558";
 

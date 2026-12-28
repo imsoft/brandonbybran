@@ -1,0 +1,14 @@
+---
+import type { CollectionEntry } from "astro:content";
+interface Props { recursos: CollectionEntry<"recursos">[] }
+---
+
+<div class="filas">
+  {Astro.props.recursos.map(({ id, data }) => (
+    <a href={`/recursos/${id}`}>
+      <h3>{data.corto}</h3>
+      <p>{data.resumen}</p>
+      <span>{data.tipo}</span>
+    </a>
+  ))}
+</div>

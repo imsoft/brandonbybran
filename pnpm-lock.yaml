@@ -17,7 +17,7 @@ importers:
       '@astrojs/sitemap':
         specifier: ^3.7.8
         version: 3.7.8
-      '@fontsource-variable/montserrat':
+      '@fontsource-variable/geist':
         specifier: ^6.0.1
         version: 6.0.1
       '@tailwindcss/vite':
@@ -491,8 +491,8 @@ packages:
   '@floating-ui/utils@0.2.13':
     resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
 
-  '@fontsource-variable/montserrat@6.0.1':
-    resolution: {integrity: sha512-akmhBsOKtCCDymafie5TD0MbdAFcZme6MmHVOoOcYZmZX3T3md3hK7ZMoRsN27oY0I92//jSk8a/179yP99cNw==}
+  '@fontsource-variable/geist@6.0.1':
+    resolution: {integrity: sha512-4/ativG71vj54y7bqfHT6PvSzTmKAIQSg8h9ESi0PeSIdCzwrlrcGW/H9P3yE9UkJ3V1ef6U5XSqrZyKzYzgYw==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -4104,7 +4104,7 @@ snapshots:
 
   '@floating-ui/utils@0.2.13': {}
 
-  '@fontsource-variable/montserrat@6.0.1': {}
+  '@fontsource-variable/geist@6.0.1': {}
 
   '@img/colour@1.1.0':
     optional: true

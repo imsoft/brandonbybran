@@ -1,5 +1,5 @@
 ---
-import "@fontsource-variable/montserrat";
+import "@fontsource-variable/geist";
 import "@/styles/sitio.css";
 import Analytics from "@vercel/analytics/astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
@@ -37,7 +37,7 @@ const ruta = Astro.url.pathname;
     {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={url} />}
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#ffd400" />
+    <meta name="theme-color" content="#ffffff" />
     <meta property="og:type" content={tipo} />
     <meta property="og:locale" content="es_MX" />
     <meta property="og:site_name" content="brandonbybran" />
@@ -60,21 +60,20 @@ const ruta = Astro.url.pathname;
     <main id="contenido"><slot /></main>
     <footer class="pie">
       <div>
-        <p class="grande">¿Tu negocio trae un problema que la tecnología podría resolver?</p>
-        <a class="boton claro" href={whatsapp(mensajeProyecto)}>Cuéntame tu proyecto</a>
+        <p>Brandon García<br />Guadalajara, México</p>
+        <a href={whatsapp(mensajeProyecto)}>Escríbeme por WhatsApp</a>
       </div>
       <nav aria-label="Redes sociales">
         <h2>Videos</h2>
         {redes.map((r) => <a href={r.href} rel="me noopener">{r.nombre}</a>)}
       </nav>
       <nav aria-label="Proyectos">
-        <h2>Lo que hago</h2>
-        <a href="https://imsoft.io">imSoft, software a la medida</a>
-        <a href="https://cursumi.com">Cursumi, cursos en línea</a>
-        <a href="https://explorainmuebles.com">Explora Inmuebles, casas con datos de riesgo</a>
-        <a href="/juegos">Unos jueguitos</a>
+        <h2>Proyectos</h2>
+        <a href="https://imsoft.io">imSoft</a>
+        <a href="https://cursumi.com">Cursumi</a>
+        <a href="https://explorainmuebles.com">Explora Inmuebles</a>
+        <a href="/juegos">Juegos</a>
       </nav>
-      <p class="firma">Brandon García, Guadalajara, México</p>
     </footer>
     <Analytics />
     <SpeedInsights />

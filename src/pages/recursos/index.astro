@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import Base from "@/layouts/Base.astro";
-import Tarjeta from "@/components/Tarjeta.astro";
+import Recursos from "@/components/Recursos.astro";
 const recursos = (await getCollection("recursos")).sort((a, b) => +b.data.fecha - +a.data.fecha);
 ---
 
@@ -9,6 +9,6 @@ const recursos = (await getCollection("recursos")).sort((a, b) => +b.data.fecha 
   <section class="banda">
     <h1>Recursos</h1>
     <p class="entrada">Todo lo que menciono en los videos, listo para copiar. Gratis y sin dejar tu correo.</p>
-    <div class="tarjetas">{recursos.map((r) => <Tarjeta recurso={r} />)}</div>
+    <Recursos recursos={recursos} />
   </section>
 </Base>
