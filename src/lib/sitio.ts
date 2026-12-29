@@ -21,6 +21,8 @@ export const servicios = [
   { icono: "automatizacion", nombre: "Automatización e IA", detalle: "Para tareas repetidas y para entender los datos que ya tienes." },
 ];
 
+export const sectores = ["tiendas deportivas", "agencias aduanales", "logística", "clínicas dentales", "constructoras", "plataformas educativas", "gobiernos locales"];
+
 const WHATSAPP = "523325365558";
 
 export const whatsapp = (mensaje: string) =>

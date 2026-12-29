@@ -1,3 +1,4 @@
+# Buscadores y asistentes de IA (ChatGPT, Claude, Gemini, Perplexity, Grok) pueden leer todo el sitio.
 User-agent: *
 Allow: /
 

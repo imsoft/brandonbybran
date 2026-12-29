@@ -41,3 +41,28 @@ test("el color de la visita rota sin amarillo y los recursos conservan el suyo",
   const recurso = await readFile(new URL("../dist/recursos/cuanto-te-cuesta-no-tenerlo/index.html", import.meta.url), "utf8");
   assert.match(recurso.match(/<html[^>]*>/)[0], /data-tema="emprender"[^>]*data-fijo/);
 });
+
+test("cada página se puede encontrar: título, descripción, dirección y datos", () => {
+  const titulos = new Set();
+  for (const p of paginas.filter((p) => !p.endsWith("404.html"))) {
+    const html = readFileSync(p, "utf8");
+    const titulo = html.match(/<title>([^<]+)/)[1];
+    assert.ok(!titulos.has(titulo), `título repetido: ${titulo}`);
+    titulos.add(titulo);
+    assert.match(html, /name="description" content="[^"]{40,}/, p);
+    assert.match(html, /rel="canonical" href="https:\/\/brandonbybran\.com\//, p);
+    assert.doesNotMatch(html, /noindex/, p);
+  }
+  for (const f of globSync("src/content/recursos/*.mdx")) {
+    const id = basename(f, ".mdx");
+    const grafo = JSON.parse(leer(`recursos/${id}/index.html`).match(/ld\+json">(.*?)<\/script>/s)[1])["@graph"];
+    const articulo = grafo.find((n) => n["@type"] === "Article");
+    assert.ok(grafo.some((n) => n["@type"] === "Person" && n["@id"] === articulo.author["@id"]));
+    assert.ok(existsSync(join("dist", new URL(articulo.image).pathname)), articulo.image);
+    assert.match(leer("sitemap-0.xml"), new RegExp(`${id}</loc><lastmod>`));
+  }
+});
+
+test("robots.txt no bloquea a nadie", () => {
+  assert.doesNotMatch(leer("robots.txt"), /^Disallow: *\S/m);
+});
