@@ -47,6 +47,14 @@ const ruta = Astro.url.pathname;
     <meta property="og:image" content={imagen} />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(persona)} />
+    <script is:inline>
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+        const raiz = document.documentElement;
+        raiz.classList.add("anima");
+        // Si el resto del código no carga, el contenido se muestra igual.
+        setTimeout(() => raiz.dataset.listo || raiz.classList.remove("anima"), 3000);
+      }
+    </script>
   </head>
   <body>
     <a class="saltar" href="#contenido">Ir al contenido</a>
@@ -75,6 +83,7 @@ const ruta = Astro.url.pathname;
         <a href="/juegos">Juegos</a>
       </nav>
     </footer>
+    <script>import "@/lib/entradas";</script>
     <Analytics />
     <SpeedInsights />
   </body>
