@@ -32,6 +32,7 @@ const ruta = Astro.url.pathname;
     <meta name="description" content={descripcion} />
     {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={url} />}
     {ruta === "/" && <meta name="google-site-verification" content="xJpfYRnjikvRAQErtUEb71TFW7ERaaKektzzyr6ZJ2o" />}
+    {ruta === "/" && <meta name="msvalidate.01" content="6EA18ACB575FA66A34E5E71BAF7C8994" />}
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
