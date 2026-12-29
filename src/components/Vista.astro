@@ -1,0 +1,46 @@
+---
+import type { CollectionEntry } from "astro:content";
+interface Props { tema: CollectionEntry<"recursos">["data"]["tema"] }
+const { tema } = Astro.props;
+---
+
+<div class="vista" aria-hidden="true">
+  {tema === "emprender" && (
+    <div class="ficha">
+      <small>No tenerlo te cuesta</small>
+      <b class="cifra">$48,000 <i>al año</i></b>
+      <div class="par"><span>5 citas</span><span>$800 cada una</span></div>
+    </div>
+  )}
+  {tema === "software" && (
+    <div class="ficha">
+      {[["Dominio", 1], ["Hosting", 1], ["Código", 1], ["Accesos", 0]].map(([t, ok]) => (
+        <div class="renglon"><span>{t}</span><em class:list={{ no: !ok }}>{ok ? "A tu nombre" : "Por revisar"}</em></div>
+      ))}
+    </div>
+  )}
+  {tema === "ia" && (
+    <div class="ficha">
+      <small>Cargos que se repiten</small>
+      {["Suscripción 1", "Suscripción 2", "Suscripción 3"].map((t) => <div class="renglon"><span>{t}</span><em>Cada mes</em></div>)}
+    </div>
+  )}
+  {tema === "contratar" && (
+    <div class="ficha">
+      <div class="renglon"><span>Al empezar</span><b>50%</b></div>
+      <div class="avance"><u></u></div>
+      <div class="renglon"><span>Cuando funciona</span><b>50%</b></div>
+    </div>
+  )}
+  {tema === "dinero" && (
+    <div class="ficha">
+      <small>Precio del mismo viaje</small>
+      <svg viewBox="0 0 240 92">
+        <path d="M0 74C40 72 60 60 92 62s44 8 66-24 34-26 48-8 20 28 34 30V92H0z" fill="var(--c)" opacity=".16" />
+        <path d="M0 74C40 72 60 60 92 62s44 8 66-24 34-26 48-8 20 28 34 30" fill="none" stroke="var(--c)" stroke-width="3" stroke-linecap="round" />
+        <circle cx="185" cy="16" r="6" fill="var(--c)" stroke="#fff" stroke-width="3" />
+      </svg>
+      <div class="renglon horas"><span>6 am</span><span>6 pm</span></div>
+    </div>
+  )}
+</div>

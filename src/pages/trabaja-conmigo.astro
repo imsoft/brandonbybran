@@ -20,11 +20,15 @@ const sectores = ["tiendas deportivas", "agencias aduanales", "logística", "cl�
 ---
 
 <Base titulo="Trabaja conmigo | Software a la medida con imSoft" descripcion="Páginas, tiendas en línea y sistemas a la medida para negocios. Precio fijo, código a tu nombre y un mes de soporte.">
-  <section class="titular trabajo">
+  <section class="titular trabajo oscuro">
     <div>
       <h1>Software hecho para cómo trabaja tu negocio</h1>
       <p>Lo construyo en imSoft, mi estudio en Guadalajara. Trabajamos a distancia con negocios de todos tamaños.</p>
-      <a class="boton" href={whatsapp(mensajeProyecto)}>Cuéntame tu proyecto</a>
+      <a class="boton claro" href={whatsapp(mensajeProyecto)}>Cuéntame tu proyecto</a>
+    </div>
+    <div class="ficha agenda" role="img" aria-label="Ejemplo de un sistema de citas con tres citas confirmadas">
+      <b>Citas de hoy</b>
+      {[["9:00", "Limpieza"], ["11:30", "Ortodoncia"], ["3:00", "Revisión"]].map(([h, t]) => <div class="renglon"><span>{h}</span><span>{t}</span><em>Confirmada</em></div>)}
     </div>
   </section>
 

@@ -3,12 +3,18 @@ import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import Base from "@/layouts/Base.astro";
 import Recursos from "@/components/Recursos.astro";
-import foto from "@/assets/brandon.jpg";
+import foto from "@/assets/brandon-recorte.webp";
 import { redes, whatsapp, mensajeProyecto } from "@/lib/sitio";
 
 const orden = ["cuanto-te-cuesta-no-tenerlo", "cuatro-cosas-a-tu-nombre", "prompt-gastos-del-mes", "que-pedir-antes-de-dar-anticipo", "por-que-sube-el-precio-de-tu-uber"];
 const todos = await getCollection("recursos");
 const recursos = orden.flatMap((id) => todos.filter((r) => r.id === id));
+const imagenes = import.meta.glob<{ default: ImageMetadata }>("@/assets/portadas/*.jpg", { eager: true });
+const videos = recursos.map((r) => ({
+  titulo: r.data.titulo,
+  href: r.data.video ?? redes[0].href,
+  portada: Object.entries(imagenes).find(([ruta]) => ruta.includes(r.id))![1].default,
+}));
 ---
 
 <Base
@@ -16,7 +22,7 @@ const recursos = orden.flatMap((id) => todos.filter((r) => r.id === id));
   descripcion="Te explico la tecnología que tu negocio sí necesita. Prompts, listas y calculadoras de mis videos, y software a la medida con imSoft."
 >
   <section class="portada">
-    <div>
+    <div class="texto">
       <h1>Te explico la tecnología que tu negocio sí necesita</h1>
       <p>
         Soy Brandon. Hago software para negocios y aquí te dejo los prompts, las listas y las cuentas
@@ -24,24 +30,39 @@ const recursos = orden.flatMap((id) => todos.filter((r) => r.id === id));
       </p>
       <div class="acciones">
         <a class="boton" href={whatsapp(mensajeProyecto)}>Cuéntame tu proyecto</a>
-        <a class="enlace" href="#videos">Ver videos</a>
+        <a class="boton suave" href="#videos">Ver videos</a>
       </div>
     </div>
     <figure>
-      <Image src={foto} alt="Brandon hablando a la cámara desde una mesa de juntas" width={540} height={540} loading="eager" fetchpriority="high" />
+      <Image src={foto} alt="Brandon explicando algo frente a su tableta" width={850} loading="eager" fetchpriority="high" />
+      <div class="ficha uno" aria-hidden="true"><small>No tenerlo te cuesta</small><b class="cifra">$48,000 <i>al año</i></b></div>
+      <div class="ficha dos" aria-hidden="true"><span>Dominio</span><em>A tu nombre</em></div>
     </figure>
   </section>
 
   <section class="banda">
     <h2>Recursos de mis videos</h2>
+    <p class="entrada">Listos para copiar y usar. Gratis y sin dejar tu correo.</p>
     <Recursos recursos={recursos} />
   </section>
 
-  <section class="banda oferta">
+  <section class="banda" id="videos">
+    <div class="fila-titulo">
+      <h2>Un video diario</h2>
+      <nav aria-label="Dónde ver los videos">{redes.map((r) => <a href={r.href} rel="me noopener">{r.nombre}</a>)}</nav>
+    </div>
+    <div class="videos">
+      {videos.map((v) => (
+        <a href={v.href} aria-label={`Ver el video: ${v.titulo}`}><Image src={v.portada} alt="" width={540} loading="lazy" /></a>
+      ))}
+    </div>
+  </section>
+
+  <section class="oferta">
     <div>
       <h2>¿Necesitas que alguien lo construya?</h2>
       <p>Para eso está imSoft, mi estudio. Hacemos páginas, tiendas en línea y sistemas a la medida para negocios.</p>
-      <a class="enlace" href="/trabaja-conmigo">Así trabajamos</a>
+      <a class="boton claro" href="/trabaja-conmigo">Así trabajamos</a>
     </div>
     <ul>
       <li>Precio fijo desde la propuesta</li>
@@ -49,10 +70,5 @@ const recursos = orden.flatMap((id) => todos.filter((r) => r.id === id));
       <li>Ves los avances mientras se hace</li>
       <li>Un mes de soporte después de entregar</li>
     </ul>
-  </section>
-
-  <section class="banda videos" id="videos">
-    <h2>Un video diario</h2>
-    <div>{redes.map((r) => <a href={r.href} rel="me noopener">{r.nombre}</a>)}</div>
   </section>
 </Base>

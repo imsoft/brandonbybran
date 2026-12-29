@@ -1,14 +1,16 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import Vista from "@/components/Vista.astro";
 interface Props { recursos: CollectionEntry<"recursos">[] }
 ---
 
-<div class="filas">
+<div class="tarjetas">
   {Astro.props.recursos.map(({ id, data }) => (
-    <a href={`/recursos/${id}`}>
+    <a href={`/recursos/${id}`} data-tema={data.tema}>
+      <Vista tema={data.tema} />
+      <span class="tipo">{data.tipo}</span>
       <h3>{data.corto}</h3>
       <p>{data.resumen}</p>
-      <span>{data.tipo}</span>
     </a>
   ))}
 </div>
