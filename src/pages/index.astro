@@ -2,8 +2,8 @@
 import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import Base from "@/layouts/Base.astro";
+import Panel from "@/components/Panel.astro";
 import Recursos from "@/components/Recursos.astro";
-import foto from "@/assets/brandon-recorte.webp";
 import { redes, whatsapp, mensajeProyecto } from "@/lib/sitio";
 
 const orden = ["cuanto-te-cuesta-no-tenerlo", "cuatro-cosas-a-tu-nombre", "prompt-gastos-del-mes", "que-pedir-antes-de-dar-anticipo", "por-que-sube-el-precio-de-tu-uber"];
@@ -33,11 +33,7 @@ const videos = recursos.map((r) => ({
         <a class="boton suave" href="#videos">Ver videos</a>
       </div>
     </div>
-    <figure>
-      <Image src={foto} alt="Brandon explicando algo frente a su tableta" width={850} loading="eager" fetchpriority="high" />
-      <div class="ficha uno" aria-hidden="true"><small>No tenerlo te cuesta</small><b class="cifra">$48,000 <i>al año</i></b></div>
-      <div class="ficha dos" aria-hidden="true"><span>Dominio</span><em>A tu nombre</em></div>
-    </figure>
+    <Panel />
   </section>
 
   <section class="banda">
