@@ -9,6 +9,8 @@ const recursos = defineCollection({
     resalta: z.string().optional(),
     corto: z.string(),
     resumen: z.string(),
+    // Cómo sale en Google: con las palabras que alguien escribiría al buscarlo.
+    buscador: z.object({ titulo: z.string().max(60), descripcion: z.string().max(160) }),
     tema: z.enum(["ia", "software", "dinero", "emprender", "contratar"]),
     tipo: z.string(),
     fecha: z.coerce.date(),

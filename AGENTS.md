@@ -10,5 +10,6 @@ Sitio estático en Astro. Para dueños de negocio en México, en español y de t
 - Cada tema tiene su color (`data-tema`): `--c` para bloques, `--sobre` para el texto encima y `--letra` para texto sobre fondo claro. El logo de la cabecera toma el color del tema.
 - Íconos: `<Icono nombre="…" />` en línea junto a texto, con `bloque` para destacar. Los SVG están en `src/assets/iconos/`.
 - Las animaciones de entrada se declaran en `src/lib/entradas.ts` (qué se anima) y al final de `sitio.css` (cómo). Se apagan con `prefers-reduced-motion`.
+- `buscador` en cada `.mdx` es lo que sale en Google (título y descripción); los datos para buscadores e IA (schema.org) están en `src/lib/datos.ts`.
 - No inventar casos, cifras ni testimonios. Los casos reales van en `src/lib/casos.ts`; mientras esté vacío, la sección no sale en producción.
 - Antes de subir: `pnpm check && pnpm test`.

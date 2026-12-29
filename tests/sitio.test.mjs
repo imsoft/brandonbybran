@@ -51,3 +51,28 @@ test("los encabezados de seguridad autorizan todos los scripts de las páginas",
   for (const p of paginas)
     for (const h of huellas(readFileSync(p, "utf8"))) assert.ok(csp.includes(h), `${p}: falta ${h}`);
 });
+
+test("cada página se puede encontrar: título, descripción, dirección y datos", () => {
+  const titulos = new Set();
+  for (const p of paginas.filter((p) => !p.endsWith("404.html"))) {
+    const html = readFileSync(p, "utf8");
+    const titulo = html.match(/<title>([^<]+)/)[1];
+    assert.ok(!titulos.has(titulo), `título repetido: ${titulo}`);
+    titulos.add(titulo);
+    assert.match(html, /name="description" content="[^"]{40,}/, p);
+    assert.match(html, /rel="canonical" href="https:\/\/brandonbybran\.com\//, p);
+    assert.doesNotMatch(html, /noindex/, p);
+  }
+  for (const f of globSync("src/content/recursos/*.mdx")) {
+    const id = basename(f, ".mdx");
+    const grafo = JSON.parse(leer(`recursos/${id}/index.html`).match(/ld\+json">(.*?)<\/script>/s)[1])["@graph"];
+    const articulo = grafo.find((n) => n["@type"] === "Article");
+    assert.ok(grafo.some((n) => n["@type"] === "Person" && n["@id"] === articulo.author["@id"]));
+    assert.ok(existsSync(join("dist", new URL(articulo.image).pathname)), articulo.image);
+    assert.match(leer("sitemap-0.xml"), new RegExp(`${id}</loc><lastmod>`));
+  }
+});
+
+test("robots.txt no bloquea a nadie", () => {
+  assert.doesNotMatch(leer("robots.txt"), /^Disallow: *\S/m);
+});

@@ -265,3 +265,6 @@ main > :last-child { margin-bottom: var(--aire); }
   html { scroll-behavior: auto; }
   *, ::before, ::after { animation: none !important; transition: none !important; }
 }
+
+.autor { color: var(--gris); font-size: 1rem; }
+.banda + .prosa { padding-top: 0; }

@@ -8,6 +8,7 @@ import Icono from "@/components/Icono.astro";
 import Titulo from "@/components/Titulo.astro";
 import Vista from "@/components/Vista.astro";
 import Recursos from "@/components/Recursos.astro";
+import { articulo } from "@/lib/datos";
 import { temas, whatsapp } from "@/lib/sitio";
 
 export async function getStaticPaths() {
@@ -18,11 +19,14 @@ export async function getStaticPaths() {
   }));
 }
 const { recurso, otros } = Astro.props;
-const { titulo, resalta, resumen, tema, video } = recurso.data;
+const { titulo, resalta, resumen, tema, video, fecha, buscador } = recurso.data;
+const portadas = import.meta.glob<{ default: ImageMetadata }>("@/assets/portadas/*.jpg", { eager: true });
+const imagen = Object.entries(portadas).find(([ruta]) => ruta.endsWith(`/${recurso.id}.jpg`))?.[1].default.src ?? "/og.png";
+const datos = articulo({ id: recurso.id, titulo, resumen: buscador.descripcion, tema: temas[tema], fecha, imagen });
 const { Content } = await render(recurso);
 ---
 
-<Base titulo={`${titulo} | brandonbybran`} descripcion={resumen} tipo="article" tema={tema}>
+<Base titulo={buscador.titulo} descripcion={buscador.descripcion} tipo="article" tema={tema} datos={datos} publicado={fecha}>
   <article>
     <header class="titular" data-tema={tema}>
       <div>
@@ -34,6 +38,7 @@ const { Content } = await render(recurso);
       <Vista tema={tema} />
     </header>
     <div class="prosa">
+      <p class="autor">Por <a href="/quien-soy" rel="author">Brandon García</a>, <time datetime={fecha.toISOString().slice(0, 10)}>{fecha.toLocaleDateString("es-MX", { dateStyle: "long", timeZone: "UTC" })}</time></p>
       <Content components={{ Prompt, Lista, Calculadora }} />
       <aside>
         <p>¿Quieres verlo aplicado a tu negocio?</p>

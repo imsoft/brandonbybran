@@ -1,0 +1,41 @@
+---
+import Base from "@/layouts/Base.astro";
+import Icono from "@/components/Icono.astro";
+import { perfil } from "@/lib/datos";
+import { sectores, whatsapp, mensajeProyecto } from "@/lib/sitio";
+---
+
+<Base
+  titulo="Quién es Brandon García | brandonbybran"
+  descripcion="Brandon García es desarrollador de software en Guadalajara, fundador de imSoft, y explica tecnología a dueños de negocio en @brandonbybran."
+  datos={[perfil]}
+>
+  <section class="banda">
+    <h1>Soy <mark class="resalta">Brandon García</mark></h1>
+    <p class="entrada">
+      Desarrollo software en Guadalajara, México. Fundé imSoft y en @brandonbybran le explico tecnología a dueños de negocio que no son técnicos.
+    </p>
+  </section>
+  <div class="prosa">
+    <h2>Qué hago en imSoft</h2>
+    <p>
+      Es mi estudio. Hacemos páginas web, tiendas en línea, sistemas a la medida y automatizaciones con inteligencia artificial.
+      Hemos trabajado con {new Intl.ListFormat("es-MX").format(sectores)}, a distancia.
+    </p>
+    <p>Trabajamos a precio fijo, con 50% al empezar y 50% al entregar. El código queda a tu nombre y tienes un mes de soporte. <a href="/trabaja-conmigo">Así es el proceso completo</a>.</p>
+    <h2>Qué publico en @brandonbybran</h2>
+    <p>
+      Un video diario sobre software, inteligencia artificial y cómo contratar a un programador sin que te enreden.
+      Cuando un video lleva un prompt, una lista o una calculadora, la dejo gratis en <a href="/recursos">Recursos</a>.
+    </p>
+    <h2>Otros proyectos míos</h2>
+    <ul>
+      <li><a href="https://cursumi.com">Cursumi</a>: cursos en línea y en vivo para Latinoamérica.</li>
+      <li><a href="https://explorainmuebles.com">Explora Inmuebles</a>: propiedades en México con datos de seguridad y de riesgo de la zona.</li>
+    </ul>
+    <aside>
+      <p>¿Tienes un proyecto o una duda?</p>
+      <a class="boton" href={whatsapp(mensajeProyecto)}><Icono nombre="whatsapp" />Escríbeme por WhatsApp</a>
+    </aside>
+  </div>
+</Base>
