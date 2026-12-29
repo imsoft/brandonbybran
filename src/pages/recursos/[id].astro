@@ -1,0 +1,48 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "@/layouts/Base.astro";
+import Prompt from "@/components/Prompt.astro";
+import Lista from "@/components/Lista.astro";
+import Calculadora from "@/components/Calculadora.astro";
+import Icono from "@/components/Icono.astro";
+import Titulo from "@/components/Titulo.astro";
+import Vista from "@/components/Vista.astro";
+import Recursos from "@/components/Recursos.astro";
+import { temas, whatsapp } from "@/lib/sitio";
+
+export async function getStaticPaths() {
+  const recursos = (await getCollection("recursos")).sort((a, b) => +b.data.fecha - +a.data.fecha);
+  return recursos.map((recurso, i) => ({
+    params: { id: recurso.id },
+    props: { recurso, otros: [1, 2].map((n) => recursos[(i + n) % recursos.length]) },
+  }));
+}
+const { recurso, otros } = Astro.props;
+const { titulo, resalta, resumen, tema, video } = recurso.data;
+const { Content } = await render(recurso);
+---
+
+<Base titulo={`${titulo} | brandonbybran`} descripcion={resumen} tipo="article" tema={tema}>
+  <article>
+    <header class="titular" data-tema={tema}>
+      <div>
+        <p class="tema">{temas[tema]}</p>
+        <Titulo texto={titulo} resalta={resalta} />
+        <p>{resumen}</p>
+        {video && <a class="boton suave" href={video}><Icono nombre="video" />Ver el video</a>}
+      </div>
+      <Vista tema={tema} />
+    </header>
+    <div class="prosa">
+      <Content components={{ Prompt, Lista, Calculadora }} />
+      <aside>
+        <p>¿Quieres verlo aplicado a tu negocio?</p>
+        <a class="boton" href={whatsapp(`Hola Brandon, vi "${titulo}" en tu página y tengo una duda: `)}><Icono nombre="whatsapp" />Pregúntame por WhatsApp</a>
+      </aside>
+    </div>
+  </article>
+  <section class="banda dos">
+    <h2>También te puede servir</h2>
+    <Recursos recursos={otros} />
+  </section>
+</Base>

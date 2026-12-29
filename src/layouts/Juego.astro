@@ -1,0 +1,32 @@
+---
+import "@/styles/juegos.css";
+interface Props { titulo: string; descripcion: string }
+const { titulo, descripcion } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="es-MX" class="h-full antialiased">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo} | brandonbybran</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <meta property="og:title" content={`${titulo} | brandonbybran`} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL("/og.png", Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      const oscuro = matchMedia("(prefers-color-scheme: dark)");
+      const poner = () => document.documentElement.classList.toggle("dark", oscuro.matches);
+      poner();
+      oscuro.addEventListener("change", poner);
+    </script>
+  </head>
+  <body class="min-h-full flex flex-col">
+    <slot />
+  </body>
+</html>

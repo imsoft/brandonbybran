@@ -1,0 +1,16 @@
+---
+import Base from "@/layouts/Base.astro";
+const juegos = [
+  ["/clicker", "Clicker", "Junta clics y compra ayuda, abuelita incluida."],
+  ["/pingpong", "Ping Pong", "El clásico para dos, con teclado o con el dedo."],
+  ["/laser", "Laser Terror", "Oscuridad, un láser y cosas que se acercan."],
+];
+---
+
+<Base titulo="Juegos | brandonbybran" descripcion="Tres minijuegos para el navegador: Clicker, Ping Pong y Laser Terror.">
+  <section class="banda">
+    <h1>Un <mark class="resalta">descanso</mark></h1>
+    <p class="entrada">Tres minijuegos que hice. Algunos salieron de ideas de otras personas en internet.</p>
+    <div class="filas">{juegos.map(([href, t, d]) => <a href={href}><h3>{t}</h3><p>{d}</p></a>)}</div>
+  </section>
+</Base>

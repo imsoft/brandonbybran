@@ -1,0 +1,31 @@
+---
+import Icono from "@/components/Icono.astro";
+interface Props { etiqueta?: string }
+const { etiqueta = "Copiar prompt" } = Astro.props;
+---
+
+<copiar-texto class="prompt">
+  <div class="texto"><slot /></div>
+  <button type="button" class="boton"><Icono nombre="prompt" />{etiqueta}</button>
+  <span class="aviso" role="status"></span>
+</copiar-texto>
+
+<script>
+  class CopiarTexto extends HTMLElement {
+    connectedCallback() {
+      const texto = this.querySelector<HTMLElement>(".texto")!;
+      const aviso = this.querySelector(".aviso")!;
+      this.querySelector("button")!.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(texto.innerText.trim());
+          aviso.textContent = "Copiado";
+          setTimeout(() => (aviso.textContent = ""), 2500);
+        } catch {
+          getSelection()?.selectAllChildren(texto);
+          aviso.textContent = "Ya quedó seleccionado, cópialo desde ahí";
+        }
+      });
+    }
+  }
+  customElements.define("copiar-texto", CopiarTexto);
+</script>

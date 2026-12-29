@@ -1,0 +1,18 @@
+---
+import Icono from "@/components/Icono.astro";
+const dias: [string, number][] = [["L", 38], ["M", 52], ["M", 45], ["J", 66], ["V", 84], ["S", 58]];
+---
+
+<div class="panel" role="img" aria-label="Ejemplo de un sistema para un negocio: citas por día, confirmaciones y una pregunta a la inteligencia artificial">
+  <div class="marco">
+  <div class="ficha principal">
+    <div class="renglon"><b>Tu negocio esta semana</b><small>Ejemplo</small></div>
+    <div class="barras">{dias.map(([d, h], i) => <span><u style={`height:${h}%;--i:${i}`}></u>{d}</span>)}</div>
+    {[["9:00", "Limpieza", "Confirmada", 1], ["11:30", "Ortodoncia", "Confirmada", 1], ["3:00", "Revisión", "Por confirmar", 0]].map(([h, t, e, ok]) => (
+      <div class="renglon"><span>{h}</span><span>{t}</span><em class:list={{ no: !ok }}>{e}</em></div>
+    ))}
+  </div>
+  <div class="ficha pregunta"><Icono nombre="ia" />¿Qué gasto creció este mes?</div>
+  <div class="ficha dominio"><Icono nombre="entrega" bloque /><span>Dominio</span><em>A tu nombre</em></div>
+  </div>
+</div>

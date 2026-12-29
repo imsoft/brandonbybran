@@ -1,0 +1,9 @@
+---
+interface Props { nombre: string; bloque?: boolean }
+const { nombre, bloque = false } = Astro.props;
+const iconos = import.meta.glob<string>("@/assets/iconos/*.svg", { eager: true, query: "?raw", import: "default" });
+const svg = Object.entries(iconos).find(([ruta]) => ruta.endsWith(`/${nombre}-${bloque ? "bloque" : "linea"}.svg`))?.[1];
+if (!svg) throw new Error(`No existe el ícono "${nombre}"`);
+---
+
+<span class:list={["icono", { bloque }]} aria-hidden="true" set:html={svg} />

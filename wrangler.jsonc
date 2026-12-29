@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "brandonbybran",
+  "compatibility_date": "2026-12-29",
+  "workers_dev": true,
+  "preview_urls": true,
+  "previews": {},
+  "routes": [{ "pattern": "brandonbybran.com", "custom_domain": true }],
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
