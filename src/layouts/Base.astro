@@ -2,8 +2,6 @@
 import "@fontsource/montserrat/latin-900.css";
 import "@fontsource-variable/figtree";
 import "@/styles/sitio.css";
-import Analytics from "@vercel/analytics/astro";
-import SpeedInsights from "@vercel/speed-insights/astro";
 import Logo from "@/components/Logo.astro";
 import Icono from "@/components/Icono.astro";
 import { redes, type Tema, whatsapp, mensajeProyecto } from "@/lib/sitio";
@@ -109,7 +107,5 @@ const ruta = Astro.url.pathname;
       </nav>
     </footer>
     <script>import "@/lib/entradas";</script>
-    <Analytics />
-    <SpeedInsights />
   </body>
 </html>

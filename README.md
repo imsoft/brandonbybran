@@ -31,4 +31,8 @@ Componentes que puedes usar adentro sin importarlos: `<Prompt>`, `<Lista>` y `<C
 
 ## Publicar
 
-Vercel publica `main`. Las demás ramas generan una vista previa.
+La página es estática y está lista para Cloudflare Workers (`wrangler.jsonc`). Compilación: `pnpm build`. Publicación: `npx wrangler deploy`.
+
+`pnpm cloudflare` la corre en tu computadora igual que en Cloudflare.
+
+`vercel.json` se queda hasta que el dominio apunte a Cloudflare; después se puede borrar.

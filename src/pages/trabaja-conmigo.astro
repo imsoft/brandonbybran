@@ -4,7 +4,7 @@ import { casos } from "@/lib/casos";
 import Icono from "@/components/Icono.astro";
 import { servicios, whatsapp, mensajeProyecto } from "@/lib/sitio";
 
-const enProduccion = process.env.VERCEL_ENV === "production";
+const enProduccion = process.env.WORKERS_CI_BRANCH === "main" || process.env.VERCEL_ENV === "production";
 const pasos = [
   ["platica", "Me cuentas el problema", "Por WhatsApp y sin tecnicismos. Si no necesitas un sistema, te lo digo."],
   ["propuesta", "Recibes una propuesta a precio fijo", "Con alcance, fechas y entregas por escrito. Arrancamos con el 50%."],

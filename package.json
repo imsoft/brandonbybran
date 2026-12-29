@@ -7,6 +7,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "cloudflare": "astro build && wrangler dev",
     "test": "astro build && node --test tests/*.test.mjs"
   },
   "dependencies": {
@@ -16,8 +17,6 @@
     "@fontsource-variable/figtree": "^6.0.0",
     "@fontsource/montserrat": "^6.0.1",
     "@tailwindcss/vite": "^4.3.5",
-    "@vercel/analytics": "^2.0.1",
-    "@vercel/speed-insights": "^2.0.0",
     "astro": "^7.5.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -36,6 +35,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "shadcn": "^4.24.1",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "wrangler": "^4.177.0"
   }
 }
