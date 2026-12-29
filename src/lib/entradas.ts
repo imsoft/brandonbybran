@@ -2,6 +2,7 @@ const raiz = document.documentElement;
 
 const grupos = [
   ".banda > h1, .banda > h2, .banda > .entrada, .fila-titulo",
+  ".accesos > a",
   ".tarjetas > a",
   ".videos > a",
   ".oferta > div, .oferta li",

@@ -1,20 +1,15 @@
 ---
 import Base from "@/layouts/Base.astro";
 import { casos } from "@/lib/casos";
-import { whatsapp, mensajeProyecto } from "@/lib/sitio";
+import Icono from "@/components/Icono.astro";
+import { servicios, whatsapp, mensajeProyecto } from "@/lib/sitio";
 
 const enProduccion = process.env.VERCEL_ENV === "production";
 const pasos = [
-  ["Me cuentas el problema", "Por WhatsApp y sin tecnicismos. Si no necesitas un sistema, te lo digo."],
-  ["Recibes una propuesta a precio fijo", "Con alcance, fechas y entregas por escrito. Arrancamos con el 50%."],
-  ["Ves cómo avanza", "Revisas pantallas funcionando durante el proyecto, no hasta el final."],
-  ["Lo recibes a tu nombre", "Pagas el otro 50% cuando funciona, y tienes un mes de soporte incluido."],
-];
-const servicios = [
-  ["Páginas web", "Que expliquen lo que vendes y lleven a la gente a contactarte."],
-  ["Tiendas en línea", "Catálogo, pagos y pedidos en un solo lugar."],
-  ["Sistemas a la medida", "Citas, inventario, cotizaciones o lo que hoy llevas en Excel."],
-  ["Automatización e IA", "Para tareas repetidas y para entender los datos que ya tienes."],
+  ["platica", "Me cuentas el problema", "Por WhatsApp y sin tecnicismos. Si no necesitas un sistema, te lo digo."],
+  ["propuesta", "Recibes una propuesta a precio fijo", "Con alcance, fechas y entregas por escrito. Arrancamos con el 50%."],
+  ["avances", "Ves cómo avanza", "Revisas pantallas funcionando durante el proyecto, no hasta el final."],
+  ["entrega", "Lo recibes a tu nombre", "Pagas el otro 50% cuando funciona, y tienes un mes de soporte incluido."],
 ];
 const sectores = ["tiendas deportivas", "agencias aduanales", "logística", "clínicas dentales", "constructoras", "plataformas educativas", "gobiernos locales"];
 ---
@@ -22,9 +17,9 @@ const sectores = ["tiendas deportivas", "agencias aduanales", "logística", "cl�
 <Base titulo="Trabaja conmigo | Software a la medida con imSoft" descripcion="Páginas, tiendas en línea y sistemas a la medida para negocios. Precio fijo, código a tu nombre y un mes de soporte.">
   <section class="titular trabajo oscuro">
     <div>
-      <h1>Software hecho para cómo trabaja tu negocio</h1>
+      <h1>Software hecho para cómo trabaja <mark class="resalta">tu negocio</mark></h1>
       <p>Lo construyo en imSoft, mi estudio en Guadalajara. Trabajamos a distancia con negocios de todos tamaños.</p>
-      <a class="boton claro" href={whatsapp(mensajeProyecto)}>Cuéntame tu proyecto</a>
+      <a class="boton claro" href={whatsapp(mensajeProyecto)}><Icono nombre="whatsapp" />Cuéntame tu proyecto</a>
     </div>
     <div class="ficha agenda" role="img" aria-label="Ejemplo de un sistema de citas con tres citas confirmadas">
       <b>Citas de hoy</b>
@@ -34,12 +29,12 @@ const sectores = ["tiendas deportivas", "agencias aduanales", "logística", "cl�
 
   <section class="banda">
     <h2>De la primera plática a la entrega</h2>
-    <ol class="pasos">{pasos.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>
+    <ol class="pasos">{pasos.map(([icono, t, d]) => <li><Icono nombre={icono} bloque /><h3>{t}</h3><p>{d}</p></li>)}</ol>
   </section>
 
-  <section class="banda servicios">
+  <section class="banda servicios" id="servicios">
     <h2>Lo que hacemos</h2>
-    <dl>{servicios.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+    <dl>{servicios.map((s) => <div><Icono nombre={s.icono} bloque /><dt>{s.nombre}</dt><dd>{s.detalle}</dd></div>)}</dl>
     <p class="entrada">Ya hemos trabajado con {new Intl.ListFormat("es-MX").format(sectores)}.</p>
   </section>
 

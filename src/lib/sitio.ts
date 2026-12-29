@@ -12,6 +12,15 @@ export const temas = {
   contratar: "Contratar a un programador",
 } as const;
 
+export type Tema = keyof typeof temas;
+
+export const servicios = [
+  { icono: "paginas-web", nombre: "Páginas web", detalle: "Que expliquen lo que vendes y lleven a la gente a contactarte." },
+  { icono: "tiendas", nombre: "Tiendas en línea", detalle: "Catálogo, pagos y pedidos en un solo lugar." },
+  { icono: "sistemas", nombre: "Sistemas a la medida", detalle: "Citas, inventario, cotizaciones o lo que hoy llevas en Excel." },
+  { icono: "automatizacion", nombre: "Automatización e IA", detalle: "Para tareas repetidas y para entender los datos que ya tienes." },
+];
+
 const WHATSAPP = "523325365558";
 
 export const whatsapp = (mensaje: string) =>

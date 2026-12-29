@@ -1,17 +1,21 @@
 ---
-import "@fontsource-variable/geist";
+import "@fontsource/montserrat/latin-900.css";
+import "@fontsource-variable/figtree";
 import "@/styles/sitio.css";
 import Analytics from "@vercel/analytics/astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
-import { redes, whatsapp, mensajeProyecto } from "@/lib/sitio";
+import Logo from "@/components/Logo.astro";
+import Icono from "@/components/Icono.astro";
+import { redes, type Tema, whatsapp, mensajeProyecto } from "@/lib/sitio";
 
 interface Props {
   titulo: string;
   descripcion: string;
   tipo?: "website" | "article";
   noindex?: boolean;
+  tema?: Tema;
 }
-const { titulo, descripcion, tipo = "website", noindex = false } = Astro.props;
+const { titulo, descripcion, tipo = "website", noindex = false, tema } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
 const imagen = new URL("/og.png", Astro.site);
 const persona = {
@@ -36,8 +40,9 @@ const ruta = Astro.url.pathname;
     <meta name="description" content={descripcion} />
     {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={url} />}
     <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#f4f4f1" />
     <meta property="og:type" content={tipo} />
     <meta property="og:locale" content="es_MX" />
     <meta property="og:site_name" content="brandonbybran" />
@@ -59,7 +64,7 @@ const ruta = Astro.url.pathname;
   <body>
     <a class="saltar" href="#contenido">Ir al contenido</a>
     <header class="cabeza">
-      <a class="marca" href="/">@brandonbybran</a>
+      <a class="marca" href="/" aria-label="brandonbybran, inicio" data-tema={tema}><Logo /><img class="corto" src="/icono.svg" alt="" width="40" height="40" /></a>
       <nav aria-label="Principal">
         <a href="/recursos" aria-current={ruta.startsWith("/recursos") ? "page" : undefined}>Recursos</a>
         <a href="/trabaja-conmigo" aria-current={ruta.startsWith("/trabaja") ? "page" : undefined}>Trabaja conmigo</a>
@@ -68,8 +73,9 @@ const ruta = Astro.url.pathname;
     <main id="contenido"><slot /></main>
     <footer class="pie">
       <div>
+        <Logo />
         <p>Brandon García<br />Guadalajara, México</p>
-        <a href={whatsapp(mensajeProyecto)}>Escríbeme por WhatsApp</a>
+        <a href={whatsapp(mensajeProyecto)}><Icono nombre="whatsapp" />Escríbeme por WhatsApp</a>
       </div>
       <nav aria-label="Redes sociales">
         <h2>Videos</h2>

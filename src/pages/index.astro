@@ -3,8 +3,9 @@ import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import Base from "@/layouts/Base.astro";
 import Panel from "@/components/Panel.astro";
+import Icono from "@/components/Icono.astro";
 import Recursos from "@/components/Recursos.astro";
-import { redes, whatsapp, mensajeProyecto } from "@/lib/sitio";
+import { redes, servicios, whatsapp, mensajeProyecto } from "@/lib/sitio";
 
 const orden = ["cuanto-te-cuesta-no-tenerlo", "cuatro-cosas-a-tu-nombre", "prompt-gastos-del-mes", "que-pedir-antes-de-dar-anticipo", "por-que-sube-el-precio-de-tu-uber"];
 const todos = await getCollection("recursos");
@@ -23,18 +24,22 @@ const videos = recursos.map((r) => ({
 >
   <section class="portada">
     <div class="texto">
-      <h1>Te explico la tecnología que tu negocio sí necesita</h1>
+      <h1>Te explico la tecnología que tu negocio <mark class="resalta">sí necesita</mark></h1>
       <p>
         Soy Brandon. Hago software para negocios y aquí te dejo los prompts, las listas y las cuentas
         de mis videos, para que decidas sin que nadie te enrede.
       </p>
       <div class="acciones">
-        <a class="boton" href={whatsapp(mensajeProyecto)}>Cuéntame tu proyecto</a>
-        <a class="boton suave" href="#videos">Ver videos</a>
+        <a class="boton" href={whatsapp(mensajeProyecto)}><Icono nombre="whatsapp" />Cuéntame tu proyecto</a>
+        <a class="boton suave" href="#videos"><Icono nombre="video" />Ver videos</a>
       </div>
     </div>
     <Panel />
   </section>
+
+  <nav class="accesos" aria-label="Lo que hacemos en imSoft">
+    {servicios.map((s) => <a href="/trabaja-conmigo#servicios"><Icono nombre={s.icono} bloque />{s.nombre}</a>)}
+  </nav>
 
   <section class="banda">
     <h2>Recursos de mis videos</h2>
@@ -56,15 +61,15 @@ const videos = recursos.map((r) => ({
 
   <section class="oferta">
     <div>
-      <h2>¿Necesitas que alguien lo construya?</h2>
+      <h2>¿Necesitas que alguien lo <mark class="resalta">construya</mark>?</h2>
       <p>Para eso está imSoft, mi estudio. Hacemos páginas, tiendas en línea y sistemas a la medida para negocios.</p>
-      <a class="boton claro" href="/trabaja-conmigo">Así trabajamos</a>
+      <a class="boton" href="/trabaja-conmigo">Así trabajamos</a>
     </div>
     <ul>
-      <li>Precio fijo desde la propuesta</li>
-      <li>El código queda a tu nombre</li>
-      <li>Ves los avances mientras se hace</li>
-      <li>Un mes de soporte después de entregar</li>
+      <li><Icono nombre="propuesta" />Precio fijo desde la propuesta</li>
+      <li><Icono nombre="entrega" />El código queda a tu nombre</li>
+      <li><Icono nombre="avances" />Ves los avances mientras se hace</li>
+      <li><Icono nombre="platica" />Un mes de soporte después de entregar</li>
     </ul>
   </section>
 </Base>

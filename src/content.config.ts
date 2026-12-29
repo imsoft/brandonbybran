@@ -6,6 +6,7 @@ const recursos = defineCollection({
   loader: glob({ pattern: "**/*.mdx", base: "./src/content/recursos" }),
   schema: z.object({
     titulo: z.string(),
+    resalta: z.string().optional(),
     corto: z.string(),
     resumen: z.string(),
     tema: z.enum(["ia", "software", "dinero", "emprender", "contratar"]),

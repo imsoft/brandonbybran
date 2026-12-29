@@ -1,0 +1,8 @@
+---
+interface Props { texto: string; resalta?: string }
+const { texto, resalta } = Astro.props;
+if (resalta && !texto.includes(resalta)) throw new Error(`"${resalta}" no aparece en el título "${texto}"`);
+const [antes, despues] = resalta ? texto.split(resalta) : [texto, ""];
+---
+
+<h1>{antes}{resalta && <mark class="resalta">{resalta}</mark>}{despues}</h1>

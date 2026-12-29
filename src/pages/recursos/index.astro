@@ -7,7 +7,7 @@ const recursos = (await getCollection("recursos")).sort((a, b) => +b.data.fecha 
 
 <Base titulo="Recursos para dueños de negocio | brandonbybran" descripcion="Prompts, listas y calculadoras de los videos de @brandonbybran. Gratis y sin registro.">
   <section class="banda">
-    <h1>Recursos</h1>
+    <h1>Recursos de mis <mark class="resalta">videos</mark></h1>
     <p class="entrada">Todo lo que menciono en los videos, listo para copiar. Gratis y sin dejar tu correo.</p>
     <Recursos recursos={recursos} />
   </section>

@@ -1,10 +1,13 @@
 ---
+import Icono from "@/components/Icono.astro";
 import type { CollectionEntry } from "astro:content";
 interface Props { tema: CollectionEntry<"recursos">["data"]["tema"] }
 const { tema } = Astro.props;
 ---
 
 <div class="vista" aria-hidden="true">
+  <div class="marco">
+  <span class="sello"><Icono nombre={tema} /></span>
   {tema === "emprender" && (
     <div class="ficha">
       <small>No tenerlo te cuesta</small>
@@ -43,4 +46,5 @@ const { tema } = Astro.props;
       <div class="renglon horas"><span>6 am</span><span>6 pm</span></div>
     </div>
   )}
+  </div>
 </div>

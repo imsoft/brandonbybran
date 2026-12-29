@@ -1,11 +1,12 @@
 ---
+import Icono from "@/components/Icono.astro";
 interface Props { etiqueta?: string }
 const { etiqueta = "Copiar prompt" } = Astro.props;
 ---
 
 <copiar-texto class="prompt">
   <div class="texto"><slot /></div>
-  <button type="button" class="boton">{etiqueta}</button>
+  <button type="button" class="boton"><Icono nombre="prompt" />{etiqueta}</button>
   <span class="aviso" role="status"></span>
 </copiar-texto>
 
