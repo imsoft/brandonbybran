@@ -18,6 +18,9 @@ Crea `src/content/recursos/mi-recurso.mdx`:
 titulo: "Título de la página"
 corto: "Título corto para la tarjeta"
 resumen: "Una o dos frases."
+buscador:           # así sale en Google
+  titulo: "Con las palabras que alguien buscaría (máx. 60)"
+  descripcion: "Qué se lleva quien entra (máx. 160)"
 tema: ia            # ia | software | dinero | emprender | contratar
 tipo: "Prompt"
 fecha: 2026-12-11
