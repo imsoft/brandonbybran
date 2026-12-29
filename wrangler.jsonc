@@ -5,6 +5,7 @@
   "workers_dev": true,
   "preview_urls": true,
   "previews": {},
+  "routes": [{ "pattern": "brandonbybran.com", "custom_domain": true }],
   "assets": {
     "directory": "./dist",
     "html_handling": "drop-trailing-slash",
