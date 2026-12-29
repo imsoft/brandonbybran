@@ -5,7 +5,6 @@ import Icono from "@/components/Icono.astro";
 import { ofertaDeServicios } from "@/lib/datos";
 import { sectores, servicios, whatsapp, mensajeProyecto } from "@/lib/sitio";
 
-const enProduccion = process.env.WORKERS_CI_BRANCH === "main" || process.env.VERCEL_ENV === "production";
 const pasos = [
   ["platica", "Me cuentas el problema", "Por WhatsApp y sin tecnicismos. Si no necesitas un sistema, te lo digo."],
   ["propuesta", "Recibes una propuesta a precio fijo", "Con alcance, fechas y entregas por escrito. Arrancamos con el 50%."],
@@ -38,15 +37,19 @@ const pasos = [
     <p class="entrada">Ya hemos trabajado con {new Intl.ListFormat("es-MX").format(sectores)}.</p>
   </section>
 
-  {(casos.length > 0 || !enProduccion) && (
-    <section class="banda">
-      <h2>Casos reales</h2>
-      <div class="casos">
-        {casos.map((c) => <article><h3>{c.negocio}</h3><p>{c.problema}</p><p>{c.solucion}</p><p><strong>{c.resultado}</strong></p></article>)}
-        {casos.length === 0 && [1, 2].map(() => (
-          <article class="pendiente"><h3>Espacio para un caso tuyo</h3><p>Negocio, problema que tenía, qué hiciste y qué cambió. Esto solo se ve en la vista previa.</p></article>
-        ))}
-      </div>
-    </section>
-  )}
+  <section class="banda" id="casos">
+    <h2>Casos reales</h2>
+    <p class="entrada">Negocios que ya trabajan con algo que les construimos en imSoft.</p>
+    <div class="casos">
+      {casos.map((c) => (
+        <article>
+          <Icono nombre={c.icono} bloque />
+          <b>{c.negocio}</b>
+          <h3>{c.titulo}</h3>
+          <dl><dt>Antes</dt><dd>{c.antes}</dd><dt>Ahora</dt><dd>{c.ahora}</dd></dl>
+          <a href={c.enlace}>Ver el caso de {c.negocio}</a>
+        </article>
+      ))}
+    </div>
+  </section>
 </Base>
