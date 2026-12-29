@@ -35,4 +35,4 @@ La página es estática y está lista para Cloudflare Workers (`wrangler.jsonc`)
 
 `pnpm cloudflare` la corre en tu computadora igual que en Cloudflare.
 
-`vercel.json` se queda hasta que el dominio apunte a Cloudflare; después se puede borrar.
+Los encabezados de seguridad están en `public/_headers`. La CSP se arma sola en cada build (`src/lib/csp.mjs`) con la huella de los scripts en línea. Si una página va a cargar algo de otro dominio, como un video incrustado, hay que autorizarlo ahí.

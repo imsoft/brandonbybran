@@ -3,6 +3,7 @@ import { existsSync, globSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import test from "node:test";
 import { costoDeNoTenerlo } from "../src/lib/costo.mjs";
+import { huellas } from "../src/lib/csp.mjs";
 
 const paginas = globSync("dist/**/*.html");
 const leer = (ruta) => readFileSync(join("dist", ruta), "utf8");
@@ -40,4 +41,13 @@ test("el color de la visita rota sin amarillo y los recursos conservan el suyo",
   assert.doesNotMatch(inicio.match(/<html[^>]*>/)[0], /data-fijo/);
   const recurso = await readFile(new URL("../dist/recursos/cuanto-te-cuesta-no-tenerlo/index.html", import.meta.url), "utf8");
   assert.match(recurso.match(/<html[^>]*>/)[0], /data-tema="emprender"[^>]*data-fijo/);
+});
+
+test("los encabezados de seguridad autorizan todos los scripts de las páginas", () => {
+  const encabezados = leer("_headers");
+  assert.match(encabezados, /^  Strict-Transport-Security: max-age=31536000$/m);
+  const csp = encabezados.match(/^  Content-Security-Policy: (.+)$/m)[1];
+  assert.doesNotMatch(csp.match(/script-src[^;]*/)[0], /unsafe/);
+  for (const p of paginas)
+    for (const h of huellas(readFileSync(p, "utf8"))) assert.ok(csp.includes(h), `${p}: falta ${h}`);
 });
