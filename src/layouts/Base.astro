@@ -32,7 +32,7 @@ const ruta = Astro.url.pathname;
 ---
 
 <!doctype html>
-<html lang="es-MX">
+<html lang="es-MX" data-tema={tema ?? "software"} data-fijo={tema && ""}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -53,6 +53,25 @@ const ruta = Astro.url.pathname;
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(persona)} />
     <script is:inline>
+      // Cada visita o recarga estrena color; al navegar dentro del sitio se conserva.
+      // Los recursos siempre usan el color de su tema.
+      if (!("fijo" in document.documentElement.dataset)) {
+        const colores = ["software", "ia", "contratar", "dinero"];
+        let color;
+        try {
+          const antes = localStorage.getItem("color");
+          const tipo = performance.getEntriesByType("navigation")[0]?.type;
+          const sigue = tipo === "back_forward" || (tipo !== "reload" && document.referrer.startsWith(location.origin + "/"));
+          const opciones = colores.filter((c) => c !== antes);
+          color = sigue && colores.includes(antes) ? antes : opciones[Math.floor(Math.random() * opciones.length)];
+          localStorage.setItem("color", color);
+        } catch {
+          color = colores[Math.floor(Math.random() * colores.length)];
+        }
+        document.documentElement.dataset.tema = color;
+      }
+    </script>
+    <script is:inline>
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
         const raiz = document.documentElement;
         raiz.classList.add("anima");
@@ -64,7 +83,7 @@ const ruta = Astro.url.pathname;
   <body>
     <a class="saltar" href="#contenido">Ir al contenido</a>
     <header class="cabeza">
-      <a class="marca" href="/" aria-label="brandonbybran, inicio" data-tema={tema}><Logo /><img class="corto" src="/icono.svg" alt="" width="40" height="40" /></a>
+      <a class="marca" href="/" aria-label="brandonbybran, inicio"><Logo /><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="corto" aria-hidden="true"><rect x="5" y="5" width="90" height="90" rx="20" fill="var(--c)" transform="rotate(-2.5 50 50)"/><path d="M41.5 101Q34 101 29.4 98Q24.8 95 22.75 88.7Q20.7 82.4 20.7 72.6Q20.7 62.9 22.9 56.65Q25.1 50.4 29.75 47.35Q34.4 44.3 41.5 44.3Q48.7 44.3 54.7 47.7Q60.7 51.1 64.3 57.45Q67.9 63.8 67.9 72.6Q67.9 81.4 64.3 87.75Q60.7 94.1 54.7 97.55Q48.7 101 41.5 101ZM5 100V25.8H27.6V52.6L26.6 72.6L26.5 92.6V100ZM36.1 83.4Q38.6 83.4 40.6 82.2Q42.6 81 43.8 78.55Q45 76.1 45 72.6Q45 69 43.8 66.65Q42.6 64.3 40.6 63.1Q38.6 61.9 36.1 61.9Q33.6 61.9 31.6 63.1Q29.6 64.3 28.4 66.65Q27.2 69 27.2 72.6Q27.2 76.1 28.4 78.55Q29.6 81 31.6 82.2Q33.6 83.4 36.1 83.4Z" fill="var(--sobre)" transform="translate(50 50) rotate(-2.5) scale(0.74) translate(-36.45 -63.40)"/></svg></a>
       <nav aria-label="Principal">
         <a href="/recursos" aria-current={ruta.startsWith("/recursos") ? "page" : undefined}>Recursos</a>
         <a href="/trabaja-conmigo" aria-current={ruta.startsWith("/trabaja") ? "page" : undefined}>Trabaja conmigo</a>
